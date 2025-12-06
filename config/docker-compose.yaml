@@ -29,12 +29,6 @@ services:
       - backend
     depends_on:
       - postgres
-#  history:
-#    build:
-#      context: ..
-#      dockerfile: backend/history/Dockerfile
-#    depends_on:
-#      - postgres
   nginx:
     build: 
       context: ..
@@ -47,6 +41,28 @@ services:
     depends_on:
       - auth
       - geometry
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/data:/prometheus 
+    ports:
+      - "9090:9090"
+    networks:
+      - backend 
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "4050:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+    networks:
+      - backend
 networks:
   backend:
     driver: bridge

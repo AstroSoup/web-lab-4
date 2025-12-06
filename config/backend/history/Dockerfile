@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-al2023-jdk AS builder
+FROM gradle:jdk21 AS builder
 WORKDIR /app
 COPY ./backend/historyService .
 
