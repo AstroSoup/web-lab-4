@@ -100,7 +100,7 @@ public class AuthorisationController {
                 .httpOnly(true)
                 .maxAge(maxAge)
                 .secure(true)
-                .sameSite(NewCookie.SameSite.LAX)
+                .sameSite(NewCookie.SameSite.NONE)
                 .value(value)
                 .build();
     }

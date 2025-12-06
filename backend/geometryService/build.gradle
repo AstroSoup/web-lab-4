@@ -43,6 +43,7 @@ dependencies {
     runtimeOnly("org.eclipse.parsson:parsson:1.1.5")
 
     implementation("io.prometheus:prometheus-metrics-exporter-servlet-jakarta:1.4.3")
+    implementation('io.prometheus:prometheus-metrics-core:1.4.3')
 
     testCompileOnly('io.ebean:ebean-test:14.1.0')
     testCompileOnly("org.projectlombok:lombok:1.18.42")
