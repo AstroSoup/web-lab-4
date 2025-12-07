@@ -5,8 +5,10 @@ import jakarta.inject.Inject;
 import jakarta.json.JsonObject;
 import org.antlr.v4.runtime.misc.Pair;
 import ru.astrosoup.authservice.DAOs.UserRepository;
+import ru.astrosoup.authservice.DTOs.EventMessage;
 import ru.astrosoup.authservice.DTOs.LoginDto;
 
+import ru.astrosoup.authservice.clients.PublishEventClient;
 import ru.astrosoup.authservice.entities.UserEntity;
 import ru.astrosoup.authservice.exceptions.*;
 import ru.astrosoup.authservice.security.JwtService;
@@ -26,6 +28,9 @@ public class AuthorisationService {
     private UserRepository userRepository;
     @Inject
     JwtService jwtService;
+    @Inject
+    PublishEventClient publisher;
+
 
     public Pair<String,String> register(LoginDto user) throws JwtGenerationException, UserAlreadyRegisteredException {
         String hashedPassword = passwordHashingService.hash(user.getPassword());
@@ -84,9 +89,11 @@ public class AuthorisationService {
 
     }
 
-    public void logout(String jwt) throws InvalidJwtException {
-        JsonObject claims = jwtService.validateTokenAndGetClaims(jwt);
+    public void logout(String longJwt, String shortJwt) throws InvalidJwtException {
+        JsonObject claims = jwtService.validateTokenAndGetClaims(longJwt);
         jwtService.revokeJti(claims.getString("jti"));
+
+        publisher.publish(new EventMessage(EventMessage.Type.USER_ACCESS_REVOKED, shortJwt));
     }
 
     public void update(String token, LoginDto user) throws UserAlreadyRegisteredException, UserDoesNotExistException {
@@ -112,6 +119,9 @@ public class AuthorisationService {
         JsonObject claims = jwtService.validateTokenAndGetClaims(jwt);
         Optional<UserEntity> oEntity = userRepository.findById(claims.getJsonNumber("upn").longValue());
 
+        publisher.publish(new EventMessage(EventMessage.Type.USER_ACCESS_REVOKED, jwt));
+
         oEntity.ifPresent(userEntity -> userRepository.delete(userEntity));
+
     }
 }
