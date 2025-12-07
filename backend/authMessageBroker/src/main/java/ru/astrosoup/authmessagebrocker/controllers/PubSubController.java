@@ -35,7 +35,6 @@ public class PubSubController {
     public Response publish(EventMessage message) {
 
         Set<SseEventSink> subscribers = service.getSubscribers(message.getType());
-
         OutboundSseEvent event = sse.newEventBuilder()
                 .name(message.getType().toString())
                 .data(String.class, message.getMessage())

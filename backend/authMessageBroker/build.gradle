@@ -3,15 +3,19 @@ plugins {
     id 'war'
 }
 
-group 'ru.astrosoup'
-version '1.0-SNAPSHOT'
+//group 'ru.astrosoup'
+//version '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
+java {
+    archivesBaseName = 'ROOT'
+}
+
 ext {
-    junitVersion = '5.13.2'
+    junitVersion = '5.10.2'
 }
 
 sourceCompatibility = '21'

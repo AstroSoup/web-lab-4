@@ -1,5 +1,6 @@
 package ru.astrosoup.authmessagebrocker.services;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.sse.SseEventSink;
 import ru.astrosoup.authmessagebrocker.DTOs.EventMessage;
 
@@ -8,7 +9,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-
+@ApplicationScoped
 public class ConnectionManagementService {
 
     private Map<EventMessage.Type, Set<SseEventSink>> subscriptions = new ConcurrentHashMap<>();
