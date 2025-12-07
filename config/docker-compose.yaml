@@ -29,6 +29,12 @@ services:
       - backend
     depends_on:
       - postgres
+  broker:
+    build:
+      context: ..
+      dockerfile: config/backend/broker/Dockerfile
+    networks:
+      - backend
   nginx:
     build: 
       context: ..
