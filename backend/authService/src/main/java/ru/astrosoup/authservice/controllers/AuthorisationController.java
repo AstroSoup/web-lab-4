@@ -75,9 +75,10 @@ public class AuthorisationController {
             return Response.status(Response.Status.UNAUTHORIZED).build();
         }
         String longJwt = cookie.getValue();
+        String shortJwt = authHeader.replace("Bearer ", "");
 
         try {
-            authorisationService.logout(longJwt);
+            authorisationService.logout(longJwt, shortJwt);
         } catch (InvalidJwtException e) {
             return Response.status(Response.Status.UNAUTHORIZED).build();
         }
@@ -106,6 +107,7 @@ public class AuthorisationController {
     }
 
     @Path("/update") @PATCH
+    @AuthorisationBlocked
     public Response update(@HeaderParam("Authorization") String authHeader, LoginDto loginDto) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return Response.status(Response.Status.UNAUTHORIZED).build();
