@@ -2,4 +2,6 @@
 /config/nginx/certs/**
 **/idea
 **/.__mf__temp
-
+**/pgdata
+**/dist
+**/data
