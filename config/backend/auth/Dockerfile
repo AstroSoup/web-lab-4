@@ -1,14 +1,6 @@
-# FROM gradle:jdk21 AS builder
-# WORKDIR /app
-# COPY ./backend/authService .
-
-# RUN ./gradlew clean build
-
 FROM quay.io/wildfly/wildfly:37.0.1.Final-jdk21 as runtime
 
 WORKDIR /app
-
-# COPY --from=builder /app/build/libs/ROOT.war /opt/jboss/wildfly/standalone/deployments/
 
 COPY ./backend/authService/build/libs/ROOT.war /opt/jboss/wildfly/standalone/deployments/
 

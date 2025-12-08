@@ -3,6 +3,7 @@ import vue from '@vitejs/plugin-vue'
 import { federation } from "@module-federation/vite";
 // https://vite.dev/config/
 export default defineConfig({
+    base: '/remote-inputs/',
     server: {
       port: 3001,
       cors: true,
@@ -19,7 +20,7 @@ export default defineConfig({
               host: {
                   type: 'module',
                   name: 'host',
-                  entry: 'http://localhost:3000/remoteEntry.js'
+                  entry: 'https://localhost/remoteEntry.js'
               }
           },
           shared: {
